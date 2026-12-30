@@ -38,7 +38,7 @@ def load_models():
     )
 
     mobilenet = tf.keras.models.load_model(
-        "mobilenetv2_terbaik.keras",
+        "models/mobilenetv2_terbaik.keras",
         compile=False
     )
 
