@@ -47,17 +47,34 @@ Berdasarkan hasil tersebut, Custom CNN memperoleh akurasi lebih tinggi dibanding
 
 ## Dataset
 
-Proyek ini menggunakan dataset tulisan tangan huruf Hijaiyah, antara lain:
+Proyek ini menggunakan dataset gambar tulisan tangan huruf Hijaiyah dengan 28 kelas.
 
-- **AHCD (Arabic Handwritten Characters Dataset):** digunakan sebagai salah satu sumber data tulisan tangan.
-- **Hijja2:** digunakan sebagai sumber tambahan data tulisan tangan huruf Hijaiyah.
+### AHCD (Arabic Handwritten Characters Dataset)
 
-Dataset diolah menjadi 28 kelas huruf Hijaiyah untuk kebutuhan pelatihan dan pengujian model.
+Dataset AHCD telah melalui proses pengolahan menjadi gambar grayscale berukuran 32 × 32 piksel.
+
+File `data_olahan.npz` berisi:
+- 11.424 gambar training.
+- 2.016 gambar validasi.
+- 3.360 gambar pengujian.
+
+Total terdapat 16.800 gambar.
+
+### Dataset Tambahan
+
+Proyek juga memiliki file `dataset_final.npz` yang berisi:
+- 44.900 gambar training.
+- 14.266 gambar validasi.
+
+Total terdapat 59.166 gambar.
+
+File tersebut disimpan sebagai dataset hasil pengolahan untuk kebutuhan eksperimen. Penggunaan spesifiknya dalam pelatihan model final belum dipastikan.
 
 ## Teknologi yang Digunakan
 
 - Python 3.13
 - TensorFlow
+- Keras
 - NumPy
 - Pillow
 - Streamlit
@@ -72,16 +89,51 @@ HijaiyahLearn-AI/
 ├── labels.json
 ├── requirements.txt
 ├── pyproject.toml
+├── train_augmented.py
 ├── models/
-│   └── custom_cnn_hijaiyah.keras
-├── mobilenetv2_terbaik.keras
+│   ├── custom_cnn_hijaiyah.keras
+│   ├── mobilenetv2_terbaik.keras
+│   ├── custom_cnn_augmented.keras
+│   └── mobilenetv2_augmented.keras
 ├── datasets/
 │   ├── AHCD/
-│   ├── Hijja2_preprocessed/
+│   │   ├── data_olahan.npz
+│   │   └── labels.json
+│   ├── dataset_final.npz
 │   └── ...
-├── dataset_pengujian/
 ├── penelitian/
-├── Hijja2-master/
+│   └── hasil_evaluasi/
+│       ├── confusion_matrix_CNN.csv
+│       └── confusion_matrix_MobileNetV2.csv
 └── README.md
+```
 
+## Cara Menjalankan Aplikasi
 
+1. Clone repository:
+
+```bash
+git clone https://github.com/faizulrahmats788-web/hijaiyahlearn-ai.git
+```
+
+2. Masuk ke folder proyek:
+
+```bash
+cd hijaiyahlearn-ai
+```
+
+3. Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+4. Jalankan aplikasi:
+
+```bash
+streamlit run app.py
+```
+
+## Kesimpulan
+
+HijaiyahLearn AI dikembangkan untuk membantu pengenalan huruf Hijaiyah tulisan tangan menggunakan teknologi Deep Learning. Dengan menerapkan Custom CNN dan MobileNetV2, aplikasi dapat memberikan hasil prediksi serta perbandingan kemampuan kedua model dalam mengenali huruf Hijaiyah.
